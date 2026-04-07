@@ -1,0 +1,304 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    var(--hero-spotlight),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 28%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: Manrope, Sora, Inter, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: hsl(var(--foreground));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-none ring-2 ring-emerald-300/70 ring-offset-2 ring-offset-slate-950;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply relative overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.045] shadow-soft backdrop-blur-2xl;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 30px 100px rgba(0, 0, 0, 0.38);
+  }
+
+  .page-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 18%),
+      radial-gradient(circle at top center, rgba(52, 211, 153, 0.08), transparent 28%);
+  }
+
+  .hero-particles {
+    background-image: radial-gradient(rgba(52, 211, 153, 0.18) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+  }
+
+  .shell {
+    @apply relative overflow-hidden border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-white/70;
+  }
+
+  .section-title {
+    @apply text-balance text-3xl font-semibold tracking-[-0.03em] text-white md:text-5xl;
+  }
+
+  .section-copy {
+    color: hsl(var(--text-muted));
+    @apply max-w-2xl text-base leading-8 md:text-lg;
+  }
+
+  .section-block {
+    @apply border-t border-white/10 py-16 md:py-24;
+  }
+
+  .interactive-card {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:border-white/20 hover:bg-white/10 hover:shadow-soft;
+  }
+
+  .hero-stage::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 29px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 28%),
+      radial-gradient(circle at top, rgba(52, 211, 153, 0.14), transparent 30%);
+    pointer-events: none;
+  }
+
+  .hero-grid-mask {
+    mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    opacity: 0.12;
+  }
+
+  .hero-photo-glow {
+    background:
+      radial-gradient(circle at center, rgba(52, 211, 153, 0.14), transparent 36%),
+      radial-gradient(circle at center, rgba(255, 255, 255, 0.04), transparent 58%);
+    filter: blur(12px);
+  }
+
+  .hero-photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 9999px;
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    opacity: 0.9;
+  }
+
+  .orbit-ring {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit-ring-1 {
+    animation: rotate-slow 22s linear infinite;
+  }
+
+  .orbit-ring-2 {
+    animation: rotate-slow-reverse 18s linear infinite;
+  }
+
+  .orbit-item {
+    animation: orbit var(--orbit-duration) linear infinite;
+    transform-origin: center;
+  }
+
+  .orbit-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    transform:
+      rotate(var(--orbit-angle))
+      translateX(var(--orbit-radius))
+      rotate(calc(var(--orbit-angle) * -1));
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(2, 6, 23, 0.84);
+    padding: 0.6rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(10px);
+  }
+
+  .about-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .tech-group::before,
+  .tech-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at top right, rgba(52, 211, 153, 0.08), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 32%);
+    pointer-events: none;
+  }
+
+  .project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 28%),
+      radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.03), transparent 24%);
+    pointer-events: none;
+  }
+
+  .project-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 32%);
+    pointer-events: none;
+  }
+
+  .github-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 28%),
+      radial-gradient(circle at top right, rgba(52, 211, 153, 0.08), transparent 30%);
+    pointer-events: none;
+  }
+
+  .journey-summary::before,
+  .journey-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 30%),
+      radial-gradient(circle at top left, rgba(52, 211, 153, 0.07), transparent 26%);
+    pointer-events: none;
+  }
+
+  .journey-timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(52, 211, 153, 0.3),
+      rgba(255, 255, 255, 0.08)
+    );
+  }
+
+  .contact-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 30%),
+      radial-gradient(circle at top right, rgba(52, 211, 153, 0.08), transparent 30%);
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    .journey-timeline::before {
+      left: 12px;
+    }
+  }
+
+  @keyframes orbit {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes rotate-slow {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes rotate-slow-reverse {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(-360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

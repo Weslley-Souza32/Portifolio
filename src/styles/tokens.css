@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --background: 222 31% 8%;
+  --foreground: 210 40% 96%;
+  --surface: 222 24% 12%;
+  --muted: 220 17% 20%;
+  --border: 220 14% 24%;
+  --accent: 160 84% 44%;
+  --accent-foreground: 165 100% 7%;
+  --text-muted: 217 16% 70%;
+  --hero-spotlight:
+    radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.2), transparent 28%),
+    radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.14), transparent 24%),
+    radial-gradient(circle at 50% 100%, rgba(244, 114, 182, 0.12), transparent 30%);
+}

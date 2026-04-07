@@ -1,0 +1,13 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="256" fill="#08111F"/>
+  <circle cx="256" cy="256" r="238" fill="url(#paint0_radial)" fill-opacity="0.85"/>
+  <circle cx="256" cy="208" r="82" fill="#D9E4F5" fill-opacity="0.95"/>
+  <path d="M125 392C125 318.036 184.964 258 258.928 258H261.072C335.036 258 395 318.036 395 392V404C395 412.837 387.837 420 379 420H141C132.163 420 125 412.837 125 404V392Z" fill="#C7D6EE"/>
+  <circle cx="256" cy="256" r="248" stroke="#34D399" stroke-opacity="0.35" stroke-width="8"/>
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 256) rotate(90) scale(256)">
+      <stop stop-color="#10213C"/>
+      <stop offset="1" stop-color="#08111F"/>
+    </radialGradient>
+  </defs>
+</svg>
